@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🤡 你是哪種網路社群意見領袖？</title>
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="你是哪種「網路社群」意見領袖？🤡 測測看你的社群影響力指數！">
+  <meta property="og:description" content="8 題搞笑情境，測出你在網路世界的真實影響力人格！你是鍵盤戰神還是佛系潛水員？">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:url" content="">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Dela+Gothic+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body>
+  <!-- 裝飾光暈 -->
+  <div class="glow-top"></div>
+  <div class="glow-bottom"></div>
+  <div class="noise-overlay"></div>
+
+  <div class="main-container">
+
+    <!-- ===== 首頁 ===== -->
+    <div id="page-home" class="page page-home active">
+      <div class="home-content">
+        <div class="hero-icon">😎</div>
+        <h1 class="home-title">你是哪種<br>「網路社群」意見領袖？</h1>
+        <p class="home-desc">
+          你在社群上到底是什麼角色？<br>
+          是一呼百應的帶風向之神？<br>
+          還是默默按讚的深海潛水員？🤿
+        </p>
+        <p class="home-highlight">✨ 8 道有趣情境，測出你的社群影響力指數！</p>
+        <button class="btn-start" onclick="startQuiz()">
+          <span>👉 馬上開測！</span>
+        </button>
+        <p class="home-count">已有 <strong>27,849</strong> 人完成測驗</p>
+      </div>
+    </div>
+
+    <!-- ===== 測驗頁 ===== -->
+    <div id="page-quiz" class="page page-quiz">
+      <div class="quiz-header">
+        <button class="btn-back" id="btn-back" onclick="goBack()">← 上一題</button>
+        <div class="progress-info">
+          <span id="progress-text">1 / 8</span>
+        </div>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-bar-fill" id="progress-bar-fill"></div>
+      </div>
+      <div class="question-area" id="question-area">
+        <h2 class="question-text" id="question-text"></h2>
+        <div class="options-list" id="options-list"></div>
+      </div>
+    </div>
+
+    <!-- ===== 載入頁 ===== -->
+    <div id="page-loading" class="page page-loading">
+      <div class="loading-content">
+        <div class="loading-spinner">🔍</div>
+        <h2 class="loading-title">正在分析你的社群人格中</h2>
+        <p class="loading-sub">AI 正在翻你的發文紀錄...（才怪）</p>
+        <div class="loading-bar-track">
+          <div class="loading-bar-fill" id="loading-bar-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 結果頁 ===== -->
+    <div id="page-result" class="page page-result">
+      <div class="result-card" id="result-card">
+        <p class="result-label">🏆 鑑定結果</p>
+        <div class="result-image-wrap">
+          <img id="result-image" class="result-image" src="" alt="結果圖">
+        </div>
+        <div class="result-body" id="result-body">
+          <h2 class="result-title" id="result-title"></h2>
+          <p class="result-subtitle" id="result-subtitle"></p>
+          <p class="result-desc" id="result-desc"></p>
+          <div class="result-tags" id="result-tags"></div>
+        </div>
+      </div>
+
+      <!-- 分享區 -->
+      <div class="share-section">
+        <p class="share-label">📢 炫耀你的社群人格</p>
+        <div class="share-buttons">
+          <button class="share-btn share-fb" onclick="shareTo('fb')">FB</button>
+          <button class="share-btn share-line" onclick="shareTo('line')">LINE</button>
+          <button class="share-btn share-threads" onclick="shareTo('threads')">脆</button>
+          <button class="share-btn share-ig" onclick="shareTo('ig')">IG</button>
+          <button class="share-btn share-copy" onclick="shareTo('copy')">複製</button>
+        </div>
+      </div>
+
+      <!-- 橫幅廣告 -->
+      <div class="banner-ad">
+        <a href="https://www.gametower.com.tw/Action/partygo/mixytalk0416/index.html?utm_source=social_leader_quiz&utm_medium=display&utm_campaign=mega_traffic_2026&utm_content=1st_banner" target="_blank" rel="noopener">
+          <img src="https://ad.gametower.com.tw/Action/partygo/mixytalk0416/banner.png" alt="玩星派對廣告" class="banner-ad-img">
+        </a>
+        <p class="banner-ad-text">玩星派對 - 完成電話認證抽好禮！</p>
+      </div>
+
+      <!-- 再玩一次 -->
+      <button class="btn-restart" onclick="restartQuiz()">🔄 再測一次</button>
+    </div>
+
+  </div>
+
+  <!-- 蓋版廣告 -->
+  <div id="overlay-ad" class="overlay-ad">
+    <div class="overlay-ad-inner">
+      <button class="overlay-close" id="overlay-close" disabled>
+        <span id="overlay-countdown">5</span>
+      </button>
+      <a href="https://www.gametower.com.tw/Action/partygo/mixytalk0416/index.html?utm_source=social_leader_quiz&utm_medium=display&utm_campaign=mega_traffic_2026&utm_content=1st_banner" target="_blank" rel="noopener">
+        <img src="https://ad.gametower.com.tw/Action/partygo/mixytalk0416/banner.png" alt="玩星派對廣告" class="overlay-ad-img">
+      </a>
+      <p class="overlay-ad-text">玩星派對 - 完成電話認證抽好禮！</p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="share-toast" class="share-toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
